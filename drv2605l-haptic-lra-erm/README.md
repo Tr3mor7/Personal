@@ -83,6 +83,25 @@ For the ERM, strengths of 1–100% are spread between `ERM_V_MIN` (2.0 V) and
 full scale, so the motor never stalls at the bottom of a breath. Run `f` to
 find your motor's start voltage and set `ERM_V_MIN` just above it.
 
+## Tests
+
+The tests need no board, driver or motor. They compile the sketch on your computer
+against small stand-ins for the Arduino core and the Adafruit library, once for
+each motor (`USE_ERM` true and false) and each board (ESP32 and Uno), and check
+the register values, breath timing, strengths, stop handling, button and Serial
+commands. Time is simulated, so they finish in a few seconds.
+
+You need Python 3.8 or newer and a C++ compiler (`g++` or `clang++`; on Windows,
+the simplest way to get one is WSL). From this folder:
+
+```
+python3 -m unittest discover -s tests
+```
+
+They don't replace a check on the hardware: the stand-ins can't show how a motor
+feels, whether the wiring is right, or whether the Arduino IDE accepts the sketch
+for your board.
+
 ## AI disclosure
 
 This code was written with the support of Claude Code (Anthropic's AI coding
