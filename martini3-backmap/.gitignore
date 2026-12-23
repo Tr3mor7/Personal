@@ -3,3 +3,17 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+
+# Structures, topologies and simulation output
+*.gro
+*.pdb
+*.top
+*.itp
+*.ndx
+*.tpr
+*.trr
+*.xtc
+*.edr
+*.cpt
+*.log
+\#*#
