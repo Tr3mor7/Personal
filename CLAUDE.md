@@ -18,7 +18,7 @@ Each top-level folder is a standalone project with its own README, tests,
 | `gromacs-tiling/` | Python 3.6+, standard library only | `python3 -m unittest discover -s tests` (from the project folder) |
 | `martini3-backmap/` | Python 3.8+, NumPy only | `python -m unittest discover -s tests -v` |
 | `tape-motion-tracking/` | MATLAB R2020a+ (core also runs in GNU Octave) | `addpath('tests'); test_track_tape_motion` |
-| `drv2605l-haptic-lra-erm/` | Arduino (ESP32 / Uno / Nano) | no automated tests |
+| `drv2605l-haptic-lra-erm/` | Arduino (ESP32 / Uno / Nano) | `python3 -m unittest discover -s tests` (from the project folder; needs `g++` or `clang++`) |
 
 ## Scope rules
 
@@ -39,7 +39,8 @@ Each top-level folder is a standalone project with its own README, tests,
   with defaults shown in brackets, and asks before overwriting anything.
   Command-line flags may supply the same paths, and a path given as a flag is
   used without asking. MATLAB tools use file and folder dialogs (`uigetfile`,
-  `uigetdir`) for the same purpose.
+  `uigetdir`) for the same purpose. `martini3-backmap` is the exception: it
+  takes flags only and overwrites existing output without asking.
 * Never hard-code personal paths, file names or data locations.
 * Keep the analysis core separate from the prompts so it can be tested without
   interaction (for example `track_tape_motion.m` vs. `tape_motion_batch.m`).
@@ -47,7 +48,8 @@ Each top-level folder is a standalone project with its own README, tests,
   external programs (such as a fake `gmx_mpi` on `PATH`), never real data or
   recordings.
 * Never commit simulation outputs, recordings, photos, spreadsheets or study
-  data; each project's `.gitignore` already excludes them.
+  data. Check `git status` before committing, and add any missing file type to
+  that project's `.gitignore`.
 
 ## Labels and naming
 

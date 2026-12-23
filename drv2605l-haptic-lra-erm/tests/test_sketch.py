@@ -150,6 +150,8 @@ class Strength(unittest.TestCase):
                 self.assertEqual(rtp[0], 0)
                 self.assertEqual(rtp[100], 127)                 # signed full scale; 128+ would reverse
                 self.assertEqual(rtp, sorted(rtp))
+                if motor == "LRA":
+                    self.assertEqual(rtp[50], 64)               # half of full scale
 
     def test_erm_never_drops_below_its_minimum_voltage(self):
         for board, full in (("ESP32", 3.0), ("Uno", 3.3)):
